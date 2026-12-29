@@ -1,27 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halloween | Bring a torch</title>
-<meta name="description" content="A dark Halloween yard you explore with a torch. Find ten hidden things, then knock on three doors.">
-<link rel="icon" href="img/jack.webp">
-<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloween | Knock three times</title>
+<meta name="description" content="A Halloween shop page where sweets fall into a cauldron as you scroll, with decorations and sweets to buy.">
+<link rel="icon" href="img/skull.webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main><section class="yard" id="yard">
-  <div class="set" aria-hidden="true"><img class="moon" src="img/moon.webp" alt=""><img class="house" src="img/house.webp" alt=""><i class="hill"></i></div>
-  <button type="button" class="th" data-k="ghost" style="left:12%;top:41%;--w:15;--r:0deg" aria-label="Something hidden, number 1"><img src="img/ghost.webp" alt=""></button><button type="button" class="th" data-k="hat" style="left:63%;top:60%;--w:13;--r:-14deg" aria-label="Something hidden, number 2"><img src="img/hat.webp" alt=""></button><button type="button" class="th" data-k="ball" style="left:31%;top:64%;--w:13;--r:0deg" aria-label="Something hidden, number 3"><img src="img/ball.webp" alt=""></button><button type="button" class="th" data-k="candles" style="left:79%;top:72%;--w:15;--r:0deg" aria-label="Something hidden, number 4"><img src="img/candles.webp" alt=""></button><button type="button" class="th" data-k="spider" style="left:45%;top:8%;--w:7;--r:0deg" aria-label="Something hidden, number 5"><img src="img/spider.webp" alt=""></button><button type="button" class="th" data-k="crow" style="left:90%;top:38%;--w:11;--r:4deg" aria-label="Something hidden, number 6"><img src="img/crow.webp" alt=""></button><button type="button" class="th" data-k="skull" style="left:5%;top:72%;--w:11;--r:-10deg" aria-label="Something hidden, number 7"><img src="img/skull.webp" alt=""></button><button type="button" class="th" data-k="toffee" style="left:47%;top:86%;--w:9;--r:20deg" aria-label="Something hidden, number 8"><img src="img/toffee.webp" alt=""></button><button type="button" class="th" data-k="broom" style="left:21%;top:16%;--w:14;--r:0deg" aria-label="Something hidden, number 9"><img src="img/broom.webp" alt=""></button><button type="button" class="th" data-k="grave" style="left:55%;top:33%;--w:12;--r:0deg" aria-label="Something hidden, number 10"><img src="img/grave.webp" alt=""></button>
-  <div class="dark" id="dark" aria-hidden="true"></div>
-  <div class="intro" id="intro"><h1>Who turned off the lights?</h1><p>Ten things are out in the yard. Move your torch and tap what you find.</p></div>
-  <button class="lamp" id="lamp" type="button" aria-pressed="false">Turn on the lights</button>
-</section>
-<div class="tray"><p id="cnt" role="status"></p><ul id="tray"><li data-k="ghost"><img src="img/ghost.webp" alt=""><span>Ghost</span></li><li data-k="hat"><img src="img/hat.webp" alt=""><span>Witch hat</span></li><li data-k="ball"><img src="img/ball.webp" alt=""><span>Crystal ball</span></li><li data-k="candles"><img src="img/candles.webp" alt=""><span>Candles</span></li><li data-k="spider"><img src="img/spider.webp" alt=""><span>Spider</span></li><li data-k="crow"><img src="img/crow.webp" alt=""><span>Scarecrow</span></li><li data-k="skull"><img src="img/skull.webp" alt=""><span>Skull</span></li><li data-k="toffee"><img src="img/toffee.webp" alt=""><span>Toffee</span></li><li data-k="broom"><img src="img/broom.webp" alt=""><span>Broom</span></li><li data-k="grave"><img src="img/grave.webp" alt=""><span>Grave</span></li></ul></div>
-<section class="street" id="street"><h2>Now knock on a door</h2><p>Three houses. One bag. Somebody's always at home.</p>
-  <div class="doors"><button type="button" class="door" data-i="0" style="--c:#8f2bd6" aria-label="Door 1"><span class="in"><img src="img/jack.webp" alt=""></span><span class="leaf"><i></i></span></button><button type="button" class="door" data-i="1" style="--c:#e8590c" aria-label="Door 2"><span class="in"><img src="img/twins.webp" alt=""></span><span class="leaf"><i></i></span></button><button type="button" class="door" data-i="2" style="--c:#2f9e44" aria-label="Door 3"><span class="in"><img src="img/pot.webp" alt=""></span><span class="leaf"><i></i></span></button></div>
-  <p class="said" id="said" role="status">Pick one.</p><div class="bag" id="bag" aria-label="Your bag"></div></section></main>
-<footer><p><a href="https://github.com/Anjon771">Redesigned by Anjon</a></p><p>Brush your teeth.</p></footer>
-<script src="script.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main"><img src="img/skull.webp" alt="" width="92" height="93">Halloween</a>
+  <nav aria-label="Main"><a href="#make">The cauldron</a><a href="#menu">Sweets</a><a href="#about">The night</a><a href="#find">Delivery</a></nav>
+  <button id="open" type="button"></button>
+</div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="stage">
+<div class="sun" aria-hidden="true"></div>
+  <h1><span><i>Knock</i></span> <span><i>three times</i></span></h1>
+  <div class="prod"><img src="img/pumpkin.webp" alt="A glowing pumpkin with a wide grin" width="861" height="967"></div>
+  <img class="bit k1" src="img/spider.webp" alt="" width="184" height="225"><img class="bit k2" src="img/bats.webp" alt="" width="800" height="602">
+  <div class="say"><p>Sweets, candles, and things for the front garden.</p><a class="btn" href="#menu">Fill your bag</a></div>
+</div></section>
+
+<section class="make" id="make"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><div class="brew"><img class="in" src="img/toffee.webp" alt="" width="444" height="165"><img class="in" src="img/bone.webp" alt="" width="334" height="376"><img class="in" src="img/cane.webp" alt="" width="378" height="352"><img class="in" src="img/jack.webp" alt="" width="376" height="395"><img class="pot" src="img/pot.webp" alt="" width="796" height="1100"><img class="boo" src="img/ghost.webp" alt="" width="355" height="379"></div></div>
+  <div><h2>What goes in</h2><ol id="steps">
+    <li><h3>Toffee, for the smell</h3><p>One big piece. It has to stick to the spoon.</p></li>
+    <li><h3>A bone, for the look</h3><p>Sugar, mostly. Do not tell the children.</p></li>
+    <li><h3>Then everything else</h3><p>Canes, pumpkin, and stir it to the left.</p></li>
+    <li><h3>Wait for the ghost</h3><p>When it comes out, the pot is ready.</p></li>
+  </ol></div>
+</div></div></section>
+
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Sweets and scares</h2><div id="filter" role="group" aria-label="Filter"></div><ul id="list"></ul></div></section>
+
+<section class="about" id="about"><div class="wrap two">
+  <div><h2 class="rise">Night of all the saints</h2><p class="rise">It is on 31 October. It started as a very old night for the dead, and it slowly turned into a night for sweets.</p><p class="rise">Both are welcome here.</p></div>
+  <div class="pic2 rise"><img src="img/pair.webp" alt="Two purple ghosts with white masks" width="900" height="720" loading="lazy"></div>
+</div></section>
+<section class="info" id="find"><div class="wrap two">
+  <div class="pic2 rise"><img src="img/house.webp" alt="A haunted wooden house with yellow windows" width="457" height="560" loading="lazy"></div>
+  <div><h2 class="rise">Order by the 27th</h2><p class="rise">It comes in a black box. We knock three times and then we are gone.</p><p class="rise"><a class="btn" href="#menu">Fill your bag</a></p></div>
+</div></section>
+</main>
+<footer>
+<p class="word" aria-hidden="true" style="font-size:min(21vw,340px)"><span style="--i:0">H</span><span style="--i:1">a</span><span style="--i:2">l</span><span style="--i:3">l</span><span style="--i:4">o</span><span style="--i:5">w</span><span style="--i:6">e</span><span style="--i:7">e</span><span style="--i:8">n</span></p><div class="wrap foot"><p>Leave some for the small ones.</p>
+  <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
+</div></footer>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct">Your basket</h2><ul id="rows"></ul>
+  <p class="total"><span>Total</span><span id="sum"></span></p>
+  <div class="acts"><button class="btn" id="pay" type="button">Place order</button><button id="shut" type="button">Close</button></div>
+  <p id="done" role="status"></p></dialog>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
